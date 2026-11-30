@@ -1,6 +1,41 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     // =========================
+    // BACK TO TOP BUTTON
+    // =========================
+
+    const backToTop = document.getElementById('backToTop');
+
+    if (backToTop) {
+
+        document.addEventListener('scroll', function () {
+
+            const scrollTop = Math.max(
+                document.body.scrollTop,
+                document.documentElement.scrollTop
+            );
+
+            backToTop.classList.toggle('visible', scrollTop > 300);
+
+        }, true);
+
+        backToTop.addEventListener('click', function () {
+
+            document.body.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            document.documentElement.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        });
+
+    }
+
+    // =========================
     // SCROLL DOWN ARROW
     // =========================
 
